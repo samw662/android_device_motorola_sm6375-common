@@ -234,3 +234,12 @@ on property:sys.boot_completed=1
 # does not. Runs after init.kernel.post_boot-blair.sh has applied its tunables.
 on property:vendor.post_boot.parsed=1
     write /proc/sys/walt/sched_ravg_window_nr_ticks 2
+service vendor.qti.hardware.display.composer /vendor/bin/hw/vendor.qti.hardware.display.composer-service
+    override
+    class hal animation
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    onrestart restart surfaceflinger
+    socket pps stream 0660 system system
+    writepid /dev/cpuset/foreground/tasks
