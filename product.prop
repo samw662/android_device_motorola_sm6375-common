@@ -39,3 +39,9 @@ ril.subscription.types=RUIM
 ro.audio.monitorRotation=true
 ro.audio.monitorWindowRotation=true
 ro.telephony.default_network=26,26
+
+# Power-saving props
+ro.vold.umsdirtyratio=20
+ro.ril.disable.power.collapse=0
+power.saving.mode=1
+pm.sleep_mode=1
