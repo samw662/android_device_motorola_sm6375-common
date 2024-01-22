@@ -69,6 +69,8 @@ on early-init
     export MEMTAG_OPTIONS off
 
 on init
+    start vendor.audioadsprpcd_audiopd
+
     wait /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice:-4804000.ufshc} /dev/block/bootdevice
     chown system system /sys/devices/platform/soc/${ro.boot.bootdevice:-4804000.ufshc}/auto_hibern8
