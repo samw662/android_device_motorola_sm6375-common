@@ -12,6 +12,7 @@ debug.sf.earlyGl.sf.duration=16600000
 # default is false). Without it, apps got no per-frame boost from the
 # Pixel power HAL; only SurfaceFlinger and SystemUI held sessions.
 debug.hwui.use_hint_manager=true
+debug.hwui.target_cpu_time_percent=30
 debug.sf.enable_adpf_cpu_hint=true
 debug.sf.enable_advanced_sf_phase_offset=1
 debug.sf.enable_gl_backpressure=false
