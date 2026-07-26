@@ -1,2 +1,4 @@
 # Power
 vendor.powerhal.    u:object_r:vendor_powerhal_prop:s0
+
+ro.vendor.camera.back.disable_radio u:object_r:vendor_camera_prop:s0 exact bool
