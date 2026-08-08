@@ -410,3 +410,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += CarrierConfigOverlaySm6375
 
 PRODUCT_PACKAGES += TelephonyOverlaySm6375
+
+# ViPER4Android FX
+$(call inherit-product, packages/apps/ViPER4AndroidFX/config.mk)
