@@ -61,7 +61,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries-qti.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/public.libraries-qti.txt
 
 # DolbyAtmos
-$(call inherit-product, hardware/motorola/dolby/dolby.mk)
+$(call inherit-product, hardware/dolby/dolby.mk)
 
 # Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
