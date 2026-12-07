@@ -8,19 +8,26 @@
 
 MAC_FILE="/mnt/vendor/persist/wlan_mac.bin"
 
-if [ -s "$MAC_FILE" ]; then
+if [ -e "$MAC_FILE" ] || [ -L "$MAC_FILE" ]; then
     exit 0
 fi
 
 # Generate a random locally-administered unicast MAC
 # Byte 0: set bit 1 (locally administered), clear bit 0 (unicast)
-RANDOM_HEX=$(cat /proc/sys/kernel/random/uuid | tr -d '-' | head -c 12)
+IFS= read -r UUID < /proc/sys/kernel/random/uuid || exit 1
+RANDOM_HEX=${UUID//-/}
+RANDOM_HEX=${RANDOM_HEX:0:12}
+case "$RANDOM_HEX" in
+    ????????????) ;;
+    *) exit 1 ;;
+esac
+case "$RANDOM_HEX" in
+    *[!0-9a-fA-F]*) exit 1 ;;
+esac
 BYTE0=$(printf '%02x' $(( (0x${RANDOM_HEX:0:2} | 0x02) & 0xfe )))
-MAC="${BYTE0}:${RANDOM_HEX:2:2}:${RANDOM_HEX:4:2}:${RANDOM_HEX:6:2}:${RANDOM_HEX:8:2}:${RANDOM_HEX:10:2}"
+MAC="${BYTE0}${RANDOM_HEX:2}"
 
 # Write in the format expected by cnss_utils
-echo "Intf0MacAddress=${MAC}" > "$MAC_FILE"
-echo "END" >> "$MAC_FILE"
-
-chmod 0644 "$MAC_FILE"
-chown system:wifi "$MAC_FILE"
+umask 022
+set -C
+printf 'Intf0MacAddress=%s\nEND\n' "$MAC" > "$MAC_FILE"

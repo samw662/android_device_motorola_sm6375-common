@@ -657,7 +657,7 @@ on property:vendor.ultrasound.cal=1
 
 # WLAN MAC address provisioning — generate a unique MAC if persist
 # partition doesn't have one, to avoid shared default MACs across devices
-service wlan_mac_provision /vendor/bin/sh /vendor/bin/init.wlan_mac.sh
+service wlan_mac_provision /vendor/bin/init.wlan_mac.sh
     class core
     user root
     group root system wifi

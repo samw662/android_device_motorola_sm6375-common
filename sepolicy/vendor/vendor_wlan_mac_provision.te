@@ -1,0 +1,13 @@
+type vendor_wlan_mac_provision, domain;
+type vendor_wlan_mac_provision_exec, exec_type, vendor_file_type, file_type;
+type vendor_wlan_mac_persist_file, file_type, vendor_persist_type;
+
+init_daemon_domain(vendor_wlan_mac_provision)
+
+allow vendor_wlan_mac_provision vendor_shell_exec:file rx_file_perms;
+allow vendor_wlan_mac_provision { mnt_vendor_file vendor_persist_file }:dir { search write add_name };
+allow vendor_wlan_mac_provision vendor_wlan_mac_persist_file:file { create getattr open write };
+type_transition vendor_wlan_mac_provision mnt_vendor_file:file vendor_wlan_mac_persist_file "wlan_mac.bin";
+type_transition vendor_wlan_mac_provision vendor_persist_file:file vendor_wlan_mac_persist_file "wlan_mac.bin";
+
+allow ueventd vendor_wlan_mac_persist_file:file r_file_perms;
